@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Jeck Lawrence P. Merencillo</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <!-- One external stylesheet shared by all pages -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header and navigation (same on every page) -->
+  <header id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">JL Merencillo</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Projects</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container page-intro">
+      <h1>Contact me</h1>
+      <p>Have a question or want to work together? I would love to hear from you.</p>
+    </section>
+
+    <section class="container contact-grid">
+
+      <!-- Contact form (display only, it does not send anything) -->
+      <form action="#" method="post" class="card">
+        <h2>Send a message</h2>
+
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+
+        <label for="reason">Reason for contacting</label>
+        <select id="reason" name="reason">
+          <option value="question">I have a question</option>
+          <option value="project">Project collaboration</option>
+          <option value="opportunity">Internship or job opportunity</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" placeholder="What is on your mind?"></textarea>
+
+        <button type="submit" class="btn btn-main">Send message</button>
+      </form>
+
+      <!-- Contact details -->
+      <aside class="card">
+        <h2>Contact details</h2>
+        <ul class="details">
+          <li><strong>Email:</strong> jecklawrence@gmail.com</li>
+          <li><strong>Phone:</strong> 09129008213</li>
+          <li><strong>Instagram:</strong> @jek_rnce</li>
+          <li><strong>Address:</strong> Holy Name University, Tagbilaran City, Bohol</li>
+        </ul>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Footer (same on every page) -->
+  <footer id="site-footer">
+    <p>&copy; 2026 Jeck Lawrence P. Merencillo | BSIT 2nd Year | Holy Name University</p>
+  </footer>
+
+</body>
+</html>
