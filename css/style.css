@@ -49,7 +49,7 @@ body {
   line-height: 1.7;
   color: var(--text);
   background-color: var(--bg);
-  background-image: linear-gradient(180deg, #06292b 0%, #051a1c 45%, #04141a 100%);
+  background-image: linear-gradient(165deg, #0d5a4c 0%, #09393a 28%, #051a1c 58%, #0a2b24 82%, #3b2f10 100%);
   background-repeat: no-repeat;
   background-attachment: scroll;
 }
@@ -90,6 +90,16 @@ h2,
 h3 {
   line-height: 1.25;
   margin-bottom: 12px;
+  color: var(--text);
+}
+
+/* Gradient headings: white -> green -> gold */
+h1,
+h2 {
+  background: linear-gradient(90deg, #ffffff 0%, #7ff0c8 45%, #f2b544 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: var(--text);
 }
 
@@ -146,7 +156,7 @@ strong {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(6, 30, 33, 0.85);
+  background: linear-gradient(90deg, rgba(10, 70, 60, 0.92), rgba(6, 30, 33, 0.92) 60%, rgba(52, 40, 12, 0.92));
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
@@ -234,7 +244,7 @@ strong {
   width: 64px;
   height: 4px;
   border-radius: 2px;
-  background-color: var(--gold);
+  background: linear-gradient(90deg, var(--green), var(--gold));
 }
 
 .page-intro p {
@@ -248,8 +258,9 @@ strong {
 /* ----- 6. Home page ----- */
 .hero {
   background:
-    radial-gradient(circle at 80% 30%, rgba(20, 196, 141, 0.22), transparent 55%),
-    linear-gradient(135deg, rgba(12, 43, 46, 0.9), rgba(5, 26, 28, 0.6));
+    radial-gradient(circle at 85% 25%, rgba(242, 181, 68, 0.22), transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(20, 196, 141, 0.28), transparent 55%),
+    linear-gradient(135deg, rgba(16, 90, 76, 0.85), rgba(6, 32, 34, 0.7));
   border-bottom: 1px solid var(--line);
 }
 
@@ -393,9 +404,9 @@ strong {
 /* ----- 8. Cards (Grid) ----- */
 .card {
   position: relative;
-  background: linear-gradient(160deg, #0f3336 0%, #0a2528 100%);
+  background: linear-gradient(150deg, #14564d 0%, #0b2f31 55%, #0a2528 100%);
   border: 1px solid var(--line);
-  border-top: 3px solid var(--green);
+  border-top: 3px solid var(--gold);
   border-radius: var(--radius);
   padding: 24px;
   box-shadow: var(--shadow);
@@ -404,7 +415,7 @@ strong {
 
 .card:hover {
   border-color: var(--green);
-  border-top-color: var(--gold);
+  border-top-color: var(--green);
   transform: translateY(-3px);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
 }
@@ -470,7 +481,7 @@ strong {
 
 figure {
   overflow: hidden;
-  background: linear-gradient(160deg, #0f3336 0%, #0a2528 100%);
+  background: linear-gradient(150deg, #14564d 0%, #0b2f31 55%, #0a2528 100%);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -527,7 +538,7 @@ td {
 }
 
 th {
-  background: linear-gradient(90deg, #14504d, #0e3a3a);
+  background: linear-gradient(90deg, #17695c, #0e3a3a 60%, #4a3a12);
   color: var(--gold);
   font-weight: 700;
 }
@@ -609,7 +620,7 @@ textarea:focus {
   margin-top: 40px;
   padding: 24px 20px;
   text-align: center;
-  background: linear-gradient(90deg, #082326, #0c2b2e, #082326);
+  background: linear-gradient(90deg, #0b4a43, #0a2b2e 50%, #3b2f10);
   border-top: 2px solid var(--gold);
 }
 
