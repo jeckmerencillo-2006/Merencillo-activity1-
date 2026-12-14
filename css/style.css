@@ -6,16 +6,20 @@
 
 /* ----- 1. Colors, sizes and basic setup ----- */
 :root {
-  --bg: #04121a;
-  --bg-soft: #07191f;
-  --card: #0a1f25;
-  --line: #17403d;
-  --green: #10b981;
-  --green-dark: #059669;
-  --gold: #e8a838;
-  --gold-dark: #c98b1d;
-  --text: #f3f7f6;
-  --muted: #9bb5ad;
+  --bg: #051a1c;
+  --bg-soft: #082326;
+  --card: #0c2b2e;
+  --line: #1c4a48;
+  --green: #14c48d;
+  --green-dark: #0a9b6e;
+  --gold: #f2b544;
+  --gold-dark: #d99a22;
+  --text: #f5faf8;
+  --muted: #a8c4bb;
+
+  /* Gradients used for buttons and highlights */
+  --grad-green: linear-gradient(135deg, #1ddba0 0%, #0a9b6e 100%);
+  --grad-gold: linear-gradient(135deg, #ffd27a 0%, #e8a22a 100%);
 
   --radius: 14px;
   --radius-small: 8px;
@@ -45,6 +49,24 @@ body {
   line-height: 1.7;
   color: var(--text);
   background-color: var(--bg);
+  background-image: linear-gradient(180deg, #06292b 0%, #051a1c 45%, #04141a 100%);
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+/* Soft glowing colors + dotted pattern behind every page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(600px circle at 10% 8%, rgba(20, 196, 141, 0.18), transparent 60%),
+    radial-gradient(550px circle at 92% 30%, rgba(242, 181, 68, 0.12), transparent 60%),
+    radial-gradient(700px circle at 50% 100%, rgba(20, 196, 141, 0.10), transparent 60%),
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: auto, auto, auto, 26px 26px;
 }
 
 main {
@@ -124,10 +146,11 @@ strong {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(7, 25, 31, 0.92);
+  background-color: rgba(6, 30, 33, 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
 .header-inner {
@@ -140,10 +163,14 @@ strong {
 }
 
 .logo {
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 800;
-  color: var(--green);
   letter-spacing: -0.01em;
+  background: var(--grad-green);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--green);
 }
 
 .nav-links {
@@ -165,19 +192,25 @@ strong {
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--muted);
-  border-bottom: 2px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
+  border-radius: 999px;
+  transition: color 0.2s, background-color 0.2s;
 }
 
 /* Hover effect for the nav links */
 .nav-links a:hover {
-  color: var(--green);
+  color: var(--text);
+  background-color: rgba(20, 196, 141, 0.15);
 }
 
 /* Current page */
 .nav-links a.active {
-  color: var(--gold);
-  border-bottom-color: var(--gold);
+  color: #2b1d00;
+  font-weight: 600;
+  background: var(--grad-gold);
+}
+.nav-links a.active:hover {
+  color: #2b1d00;
+  background: var(--grad-gold);
 }
 
 /* ----- 5. Page titles (About, Projects, Gallery, Contact) ----- */
@@ -215,8 +248,8 @@ strong {
 /* ----- 6. Home page ----- */
 .hero {
   background:
-    radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.12), transparent 50%),
-    var(--bg-soft);
+    radial-gradient(circle at 80% 30%, rgba(20, 196, 141, 0.22), transparent 55%),
+    linear-gradient(135deg, rgba(12, 43, 46, 0.9), rgba(5, 26, 28, 0.6));
   border-bottom: 1px solid var(--line);
 }
 
@@ -313,44 +346,67 @@ strong {
 /* ----- 7. Buttons ----- */
 .btn {
   display: inline-block;
-  padding: 12px 26px;
-  margin: 0 10px 10px 0;
+  padding: 13px 28px;
+  margin: 0 12px 12px 0;
   font-family: inherit;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.2;
   text-align: center;
-  color: var(--text);
-  background: none;
-  border: 2px solid var(--line);
-  border-radius: var(--radius-small);
+  color: var(--gold);
+  background: rgba(242, 181, 68, 0.08);
+  border: 2px solid var(--gold);
+  border-radius: 999px; /* pill shape */
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
 }
 
+/* Main button: bright green with a glow */
 .btn-main {
-  background-color: var(--green);
-  border-color: var(--green);
-  color: #02221a;
+  color: #02261c;
+  background: var(--grad-green);
+  border-color: transparent;
+  box-shadow: 0 8px 22px rgba(20, 196, 141, 0.35);
 }
 
 /* Hover effect for buttons */
 .btn:hover {
-  background-color: var(--gold);
-  border-color: var(--gold);
+  transform: translateY(-2px);
   color: #2b1d00;
+  background: var(--grad-gold);
+  border-color: transparent;
+  box-shadow: 0 10px 24px rgba(242, 181, 68, 0.4);
+}
+
+.btn-main:hover {
+  color: #02261c;
+  background: var(--grad-green);
+  box-shadow: 0 12px 28px rgba(20, 196, 141, 0.55);
+}
+
+/* Pressed */
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
 }
 
 /* ----- 8. Cards (Grid) ----- */
 .card {
-  background-color: var(--card);
+  position: relative;
+  background: linear-gradient(160deg, #0f3336 0%, #0a2528 100%);
   border: 1px solid var(--line);
+  border-top: 3px solid var(--green);
   border-radius: var(--radius);
   padding: 24px;
-  transition: border-color 0.2s;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .card:hover {
   border-color: var(--green);
+  border-top-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
 /* About page: two cards side by side, stack on small screens */
@@ -414,10 +470,11 @@ strong {
 
 figure {
   overflow: hidden;
-  background-color: var(--card);
+  background: linear-gradient(160deg, #0f3336 0%, #0a2528 100%);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  transition: border-color 0.2s;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, transform 0.2s;
 }
 
 figure img {
@@ -435,6 +492,7 @@ figcaption {
 
 figure:hover {
   border-color: var(--gold);
+  transform: translateY(-3px);
 }
 
 /* ----- 10. Table ----- */
@@ -469,9 +527,9 @@ td {
 }
 
 th {
-  background-color: var(--line);
+  background: linear-gradient(90deg, #14504d, #0e3a3a);
   color: var(--gold);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 td:first-child {
@@ -551,8 +609,8 @@ textarea:focus {
   margin-top: 40px;
   padding: 24px 20px;
   text-align: center;
-  background-color: var(--bg-soft);
-  border-top: 1px solid var(--line);
+  background: linear-gradient(90deg, #082326, #0c2b2e, #082326);
+  border-top: 2px solid var(--gold);
 }
 
 #site-footer p {
@@ -625,5 +683,11 @@ textarea:focus {
 
   * {
     transition: none !important;
+  }
+
+  .card:hover,
+  figure:hover,
+  .btn:hover {
+    transform: none;
   }
 }
