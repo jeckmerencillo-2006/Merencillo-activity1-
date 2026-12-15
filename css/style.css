@@ -664,3 +664,17 @@ textarea:focus {
   border-radius: var(--radius-small);
   background-color: #fff;
 }
+
+/* ----- Contact call-to-action (bottom of About page) ----- */
+.contact-cta {
+  text-align: center;
+}
+
+.contact-cta p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-cta .btn {
+  margin-right: 0;
+}
