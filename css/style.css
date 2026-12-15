@@ -653,3 +653,14 @@ textarea:focus {
     transform: none;
   }
 }
+
+/* ----- Resume pictures (About page) ----- */
+.resume-img {
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  margin: 0 auto 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background-color: #fff;
+}
